@@ -9,6 +9,7 @@ const {
     scrypt,
     timingSafeEqual
 } = require("node:crypto");
+const { createDatabaseStore, databaseConfigured } = require("./database-store");
 
 const ROOT = __dirname;
 const MAX_BODY_BYTES = 1024 * 1024;
@@ -77,6 +78,15 @@ function createStore(dataDir) {
             return readUnlocked(collection);
         }
     };
+}
+
+// Uses the JSON file store when a data directory is given (local runs and tests)
+// or when no Netlify Database is available; otherwise uses Netlify Database.
+function openStore(options = {}) {
+    if (!options.dataDir && databaseConfigured()) {
+        return createDatabaseStore();
+    }
+    return createStore(options.dataDir || process.env.DATA_DIR || path.join(ROOT, "data"));
 }
 
 function normalizeEmail(value) {
@@ -227,7 +237,7 @@ async function createInitialAdmin(options) {
         throw badRequest("Administrator password must be between 12 and 200 characters.");
     }
 
-    const store = createStore(options.dataDir || process.env.DATA_DIR || path.join(ROOT, "data"));
+    const store = openStore(options);
     return store.mutate(async ({ read, write }) => {
         const users = await read("users");
         if (users.some((user) => user.role === "admin")) {
@@ -275,8 +285,8 @@ function countNights(checkin, checkout) {
 }
 
 function createServer(options = {}) {
-    const dataDir = options.dataDir || process.env.DATA_DIR || path.join(ROOT, "data");
-    const store = createStore(dataDir);
+    const store = openStore(options);
+    const rootDir = options.rootDir ? path.resolve(options.rootDir) : ROOT;
     const failedLogins = new Map();
 
     async function currentUser(request) {
@@ -324,7 +334,10 @@ function createServer(options = {}) {
     }
 
     function sessionCookie(token, request, maxAge = Math.floor(SESSION_MAX_AGE_MS / 1000)) {
-        const secure = process.env.NODE_ENV === "production" || Boolean(request.socket.encrypted);
+        const secure = options.secureCookies === true ||
+            process.env.NODE_ENV === "production" ||
+            Boolean(request.socket.encrypted) ||
+            request.headers["x-forwarded-proto"] === "https";
         return `${SESSION_COOKIE}=${encodeURIComponent(token)}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${maxAge}${secure ? "; Secure" : ""}`;
     }
 
@@ -800,16 +813,16 @@ function createServer(options = {}) {
                 return;
             }
             const relativePath = decodedPath === "/" ? "index.html" : decodedPath.slice(1);
-            const filePath = path.resolve(ROOT, relativePath);
-            if (!filePath.startsWith(`${ROOT}${path.sep}`)) {
+            const filePath = path.resolve(rootDir, relativePath);
+            if (!filePath.startsWith(`${rootDir}${path.sep}`)) {
                 sendJson(response, 404, { error: "File not found." });
                 return;
             }
             const extension = path.extname(filePath).toLowerCase();
             const isHtml = extension === ".html";
-            const isCss = extension === ".css" && path.dirname(filePath) === path.join(ROOT, "css");
+            const isCss = extension === ".css" && path.dirname(filePath) === path.join(rootDir, "css");
             const isClientScript = extension === ".js" &&
-                path.dirname(filePath) === path.join(ROOT, "scripts") &&
+                path.dirname(filePath) === path.join(rootDir, "scripts") &&
                 path.basename(filePath) !== "create-admin.js";
             if (!isHtml && !isCss && !isClientScript) {
                 sendJson(response, 404, { error: "File not found." });
