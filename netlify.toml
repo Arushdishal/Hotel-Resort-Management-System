@@ -1,0 +1,16 @@
+[build]
+  # Copy only the public pages, CSS and browser scripts into dist/.
+  # The Node.js backend in netlify/server/ handles /api/* and the protected
+  # /admin/, /staff/ and /customer/ pages.
+  command = "node tools/build-static.js"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
