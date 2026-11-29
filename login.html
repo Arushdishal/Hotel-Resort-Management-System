@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Hotel Paradise</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">Hotel Paradise</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="booking/rooms.html">Rooms</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="container">
+            <div class="form-box">
+                <h2>System Login</h2>
+                <p>Sign in to manage your guest account or hotel operations.</p>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" autocomplete="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input id="password" name="password" type="password" autocomplete="current-password" required>
+                    </div>
+                    <button class="btn" type="submit">Login</button>
+                </form>
+                <p id="login-status" role="alert" aria-live="polite"></p>
+                <p>New customer? <a href="signup.html">Create an account</a>.</p>
+                <p>Staff accounts are created by the hotel administrator.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div><strong>Hotel Paradise</strong><p>Hotel and Resort Management System</p></div>
+            <div><p>Email: info@hotelparadise.com</p><p>Phone: +91 98765 43210</p></div>
+        </div>
+    </footer>
+    <script src="scripts/api.js" defer></script>
+    <script src="scripts/auth.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservations - Hotel Paradise</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/staff.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container"><div class="logo">Hotel Paradise - Staff <span data-user-name></span> <button class="btn" type="button" data-logout>Log out</button></div></div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="staff-nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="reservations.html">Reservations</a>
+                <a href="rooms.html">Rooms</a>
+                <a href="guests.html">Guests</a>
+                <a href="checkin-checkout.html">Check-in / Check-out</a>
+                <a href="../index.html">Main Website</a>
+            </div>
+
+            <h1>Reservation Management</h1>
+            <p id="page-status" role="alert" aria-live="polite"></p>
+            <div class="table-container">
+                <table id="reservations-table">
+                    <thead><tr><th>Booking ID</th><th>Guest</th><th>Email</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Status</th><th>Actions</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+    <script src="../scripts/api.js" defer></script>
+    <script src="../scripts/staff.js" defer></script>
+</body>
+</html>

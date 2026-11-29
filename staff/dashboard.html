@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Dashboard - Hotel Paradise</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/staff.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <div class="logo">Hotel Paradise - Staff</div>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="staff-nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="reservations.html">Reservations</a>
+                <a href="rooms.html">Rooms</a>
+                <a href="guests.html">Guests</a>
+                <a href="checkin-checkout.html">Check-in / Check-out</a>
+                <a href="../index.html">Main Website</a>
+                <span>Signed in as <strong data-user-name></strong></span>
+                <button class="btn" type="button" data-logout>Log out</button>
+            </div>
+
+            <h1>Staff Dashboard</h1>
+            <p>Manage current reservations, room availability and guest stays.</p>
+            <p id="page-status" role="alert" aria-live="polite"></p>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-card"><h3>Total Rooms</h3><div class="dashboard-number" data-staff-stat>0</div></div>
+                <div class="dashboard-card"><h3>Occupied</h3><div class="dashboard-number" data-staff-stat>0</div></div>
+                <div class="dashboard-card"><h3>Available</h3><div class="dashboard-number" data-staff-stat>0</div></div>
+                <div class="dashboard-card"><h3>Reservations</h3><div class="dashboard-number" data-staff-stat>0</div></div>
+            </div>
+
+            <div class="table-container">
+                <h2>Recent Reservations</h2>
+                <table id="recent-bookings">
+                    <thead><tr><th>Guest</th><th>Room</th><th>Check-in</th><th>Status</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+    <script src="../scripts/api.js" defer></script>
+    <script src="../scripts/staff.js" defer></script>
+</body>
+</html>

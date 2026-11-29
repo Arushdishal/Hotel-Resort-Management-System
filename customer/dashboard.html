@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Reservations - Hotel Paradise</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <div class="logo">Hotel Paradise - My Account <span data-user-name></span></div>
+            <button class="btn" type="button" data-logout>Log out</button>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <h1>My Reservations</h1>
+            <p>Reservations submitted while signed in to this customer account appear here.</p>
+            <p id="page-status" role="alert" aria-live="polite"></p>
+            <p id="no-bookings">No reservations are linked to your account yet. <a href="../booking/booking.html">Book a room</a> while signed in.</p>
+            <div class="table-container">
+                <table id="customer-bookings" hidden>
+                    <thead>
+                        <tr><th>Booking ID</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Guests</th><th>Status</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <a class="btn" href="../booking/booking.html">Book a Room</a>
+            <a class="btn" href="../index.html">Main Website</a>
+        </div>
+    </section>
+
+    <script src="../scripts/api.js" defer></script>
+    <script src="../scripts/customer.js" defer></script>
+</body>
+</html>

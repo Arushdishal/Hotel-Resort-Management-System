@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - Hotel Paradise</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">Hotel Paradise</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="booking/rooms.html">Rooms</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="container">
+            <div class="form-box">
+                <h1>Create a Customer Account</h1>
+                <p>Register to see reservations you make while signed in.</p>
+                <form id="signup-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input id="name" name="name" type="text" maxlength="100" autocomplete="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" autocomplete="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password (at least 12 characters)</label>
+                        <input id="password" name="password" type="password" minlength="12" maxlength="200" autocomplete="new-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-password">Confirm Password</label>
+                        <input id="confirm-password" name="confirmPassword" type="password" minlength="12" maxlength="200" autocomplete="new-password" required>
+                    </div>
+                    <p id="signup-status" role="alert" aria-live="polite"></p>
+                    <button class="btn" type="submit">Create Account</button>
+                </form>
+                <p>Already have an account? <a href="login.html">Sign in</a>.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div><strong>Hotel Paradise</strong><p>Hotel and Resort Management System</p></div>
+            <div><p>Email: info@hotelparadise.com</p><p>Phone: +91 98765 43210</p></div>
+        </div>
+    </footer>
+    <script src="scripts/api.js" defer></script>
+    <script src="scripts/signup.js" defer></script>
+</body>
+</html>

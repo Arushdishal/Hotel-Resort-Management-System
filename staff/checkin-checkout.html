@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check-in and Check-out - Hotel Paradise</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/staff.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container"><div class="logo">Hotel Paradise - Staff <span data-user-name></span> <button class="btn" type="button" data-logout>Log out</button></div></div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="staff-nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="reservations.html">Reservations</a>
+                <a href="rooms.html">Rooms</a>
+                <a href="guests.html">Guests</a>
+                <a href="checkin-checkout.html">Check-in / Check-out</a>
+                <a href="../index.html">Main Website</a>
+            </div>
+
+            <h1>Check-in / Check-out</h1>
+            <p>Confirm a reservation before check-in. Checking out creates an invoice for the administrator.</p>
+            <p id="page-status" role="alert" aria-live="polite"></p>
+
+            <div class="form-box">
+                <h2>Update Stay</h2>
+                <form id="stay-form">
+                    <div class="form-group">
+                        <label for="booking">Reservation</label>
+                        <select id="booking" name="booking" required>
+                            <option value="">Select a confirmed or active stay</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="action">Action</label>
+                        <select id="action" name="nextStatus" required>
+                            <option value="checked_in">Check in</option>
+                            <option value="checked_out">Check out</option>
+                        </select>
+                    </div>
+                    <p id="stay-action-status" role="alert" aria-live="polite"></p>
+                    <button class="btn" type="submit">Save Stay Information</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    <script src="../scripts/api.js" defer></script>
+    <script src="../scripts/staff.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing - Hotel Paradise</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container"><div class="logo">Hotel Paradise - Admin <span data-user-name></span> <button class="btn" type="button" data-logout>Log out</button></div></div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="admin-nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="guests.html">Guests</a>
+                <a href="billing.html">Billing</a>
+                <a href="reports.html">Reports</a>
+                <a href="../index.html">Main Website</a>
+            </div>
+
+            <h1>Billing</h1>
+            <p>Invoices are generated at check-out. Record payments here.</p>
+            <p id="page-status" role="alert" aria-live="polite"></p>
+            <div class="table-container">
+                <table id="billing-table">
+                    <thead><tr><th>Invoice</th><th>Guest</th><th>Room</th><th>Calculation</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+    <script src="../scripts/api.js" defer></script>
+    <script src="../scripts/admin.js" defer></script>
+</body>
+</html>

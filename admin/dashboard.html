@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Hotel Paradise</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container"><div class="logo">Hotel Paradise - Admin <span data-user-name></span> <button class="btn" type="button" data-logout>Log out</button></div></div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="admin-nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="guests.html">Guests</a>
+                <a href="billing.html">Billing</a>
+                <a href="reports.html">Reports</a>
+                <a href="../index.html">Main Website</a>
+            </div>
+
+            <h1>Admin Dashboard</h1>
+            <p>Monitor hotel activity and create staff accounts.</p>
+            <p id="page-status" role="alert" aria-live="polite"></p>
+
+            <div class="admin-cards">
+                <div class="admin-card"><h3>Total Guests</h3><div class="admin-number" data-admin-stat>0</div></div>
+                <div class="admin-card"><h3>Total Rooms</h3><div class="admin-number" data-admin-stat>0</div></div>
+                <div class="admin-card"><h3>Total Bookings</h3><div class="admin-number" data-admin-stat>0</div></div>
+                <div class="admin-card"><h3>Paid Revenue</h3><div class="admin-number" data-admin-stat>₹0</div></div>
+            </div>
+
+            <div class="table-container">
+                <h2>Pending invoices: <span id="pending-invoices">0</span></h2>
+                <h2>Create a staff account</h2>
+                <form id="staff-form">
+                    <div class="two-column">
+                        <div class="form-group">
+                            <label for="staff-name">Name</label>
+                            <input id="staff-name" name="name" type="text" maxlength="100" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="staff-email">Email</label>
+                            <input id="staff-email" name="email" type="email" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="staff-password">Temporary password (at least 12 characters)</label>
+                        <input id="staff-password" name="password" type="password" minlength="12" autocomplete="new-password" required>
+                    </div>
+                    <p id="staff-form-status" role="alert" aria-live="polite"></p>
+                    <button class="btn" type="submit">Create Staff Account</button>
+                </form>
+            </div>
+
+            <div class="table-container">
+                <h2>Staff Accounts</h2>
+                <table id="staff-users">
+                    <thead><tr><th>Name</th><th>Email</th><th>Role</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+    <script src="../scripts/api.js" defer></script>
+    <script src="../scripts/admin.js" defer></script>
+</body>
+</html>

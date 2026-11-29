@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation - Hotel Paradise</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">Hotel Paradise</div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="rooms.html">Rooms</a></li>
+                <li><a href="booking.html">Book Again</a></li>
+                <li><a href="../login.html">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="container">
+            <div class="success-box">
+                <div id="booking-summary" hidden>
+                    <h1>Booking Submitted</h1>
+                    <p>Thank you for choosing Hotel Paradise.</p>
+                    <p><strong>Booking ID:</strong> <span id="booking-id"></span></p>
+                    <p><strong>Room:</strong> <span id="booking-room"></span></p>
+                    <p><strong>Check-in:</strong> <span id="booking-checkin"></span></p>
+                    <p><strong>Check-out:</strong> <span id="booking-checkout"></span></p>
+                </div>
+                <div id="booking-missing" hidden>
+                    <h1>No booking details found</h1>
+                    <p>Please submit a booking before viewing this page.</p>
+                </div>
+                <a class="btn" href="../index.html">Back to Home</a>
+                <a class="btn" href="rooms.html">View Rooms</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div><strong>Hotel Paradise</strong><p>Hotel and Resort Management System</p></div>
+            <div><p>Email: info@hotelparadise.com</p><p>Phone: +91 98765 43210</p></div>
+        </div>
+    </footer>
+    <script src="../scripts/booking-confirmation.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "hotel-paradise-management",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hotel Paradise website with a Node.js booking and contact API",
+  "scripts": {
+    "start": "node server.js",
+    "create-admin": "node scripts/create-admin.js",
+    "test": "node --test"
+  }
+}
